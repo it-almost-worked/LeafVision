@@ -1,0 +1,31 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import sys, json, urllib.request as u;
+          d = json.load(u.urlopen('http://127.0.0.1:8000/health', timeout=3));
+          sys.exit(0 if d['status'] == 'ok' and d['models_loaded'] == 2 else 1)
+
+      interval: 5s
+      timeout: 5s
+      start_period: 30s
+      retries: 12
+
+  frontend:
+    build:
+      context: ./frontend
+
+    ports:
+      - '127.0.0.1:8080:80'
+
+    depends_on:
+      backend:
+        condition: service_healthy
