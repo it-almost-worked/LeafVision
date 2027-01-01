@@ -1,6 +1,6 @@
 # LeafVision
 
-[Русская версия](readme.ru.md)
+[Русская версия](README.RU.md)
 
 I trained two PyTorch models to recognize 38 plant and disease classes in PlantVillage. ResNet18 got 98.36% of the test photos right. When I replaced the background with solid black, its accuracy dropped to 10.21%.
 
