@@ -1,0 +1,12 @@
+*
+
+!backend/
+!backend/*.py
+!backend/requirements.txt
+
+!models/
+!models/leafcnn.pt
+!models/resnet18.pt
+
+backend/__pycache__/
+backend/requirements-dev.txt

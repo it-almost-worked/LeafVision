@@ -1,3 +1,26 @@
-best_resnet18.pt
-last_resnet18.pt
-data/
+# local environment and caches
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+.env
+.env.*
+!.env.example
+*.log
+
+# local dataset and training checkpoints
+/data/
+*.pt
+!models/leafcnn.pt
+!models/resnet18.pt
+/checkpoints/*
+!/checkpoints/baseline/
+/checkpoints/baseline/*
+!/checkpoints/baseline/best_leaf_cnn_finetuned.pt
+
+# intermediate results and full prediction logs
+/results/baseline/
+/results/final_experiment/chunks/
+/results/final_experiment/final_predictions.csv
